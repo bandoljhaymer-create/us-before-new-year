@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Our Little Story ♡</title>
+
+<style>
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  background: #fff0f5;
+  color: #80445d;
+  font-family: Georgia, serif;
+  overflow-x: hidden;
+}
+
+section {
+  min-height: 100vh;
+  padding: 55px 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.intro {
+  background: linear-gradient(145deg, #ffe2ed, #fff6f8);
+}
+
+.small {
+  letter-spacing: 3px;
+  font-size: 11px;
+  color: #bd7995;
+  margin-bottom: 18px;
+}
+
+h1 {
+  font-size: 38px;
+  margin-bottom: 15px;
+  color: #a64d73;
+}
+
+h2 {
+  font-size: 29px;
+  margin-bottom: 18px;
+  color: #a64d73;
+}
+
+p {
+  line-height: 1.9;
+  font-size: 15px;
+}
+
+.envelope {
+  position: relative;
+  width: 240px;
+  height: 155px;
+  margin: 55px auto 25px;
+  background: #e99ab7;
+  border-radius: 5px;
+  cursor: pointer;
+  box-shadow: 0 12px 30px #d98ba955;
+  transition: transform .3s;
+}
+
+.envelope:hover {
+  transform: translateY(-5px);
+}
+
+.envelope:before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: #f4b6cc;
+  clip-path: polygon(0 0, 50% 55%, 100% 0);
+  z-index: 2;
+}
+
+.heart {
+  position: absolute;
+  z-index: 3;
+  top: 55%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 34px;
+}
+
+.envelope.open:before {
+  display: none;
+}
+
+.envelope.open .heart {
+  opacity: 0;
+}
+
+button {
+  border: none;
+  background: #d77c9f;
+  color: white;
+  padding: 13px 25px;
+  border-radius: 30px;
+  font-size: 14px;
+  cursor: pointer;
+  margin-top: 20px;
+  transition: .3s;
+}
+
+button:hover {
+  background: #bd668a;
+  transform: scale(1.04);
+}
+
+.letter {
+  display: none;
+  background: #fffaf8;
+  padding: 28px 23px;
+  border-radius: 15px;
+  max-width: 540px;
+  width: 100%;
+  box-shadow: 0 8px 30px #d99ab533;
+  text-align: left;
+  animation: appear .8s ease;
+}
+
+.letter.show {
+  display: block;
+}
+
+.letter p {
+  margin-bottom: 17px;
+}
+
+@keyframes appear {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.memories {
+  background: #fff7f9;
+}
+
+.gallery {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
+  width: 100%;
+  max-width: 550px;
+  margin-top: 30px;
+}
+
+.photo {
+  background: white;
+  padding: 9px 9px 18px;
+  border-radius: 5px;
+  box-shadow: 0 5px 15px #d89ab533;
+  transform: rotate(-2deg);
+}
+
+.photo:nth-child(even) {
+  transform: rotate(2deg);
+}
+
+.photo img {
+  width: 100%;
+  aspect-ratio: 1 / 1;
+  object-fit: cover;
+  border-radius: 3px;
+}
+
+.photo p {
+  font-size: 12px;
+  margin-top: 10px;
+}
+
+.future {
+  background: linear-gradient(160deg, #ffe4ef, #fff7fa);
+}
+
+.timeline {
+  max-width: 450px;
+  width: 100%;
+  text-align: left;
+  margin-top: 30px;
+}
+
+.timeline p {
+  padding: 15px;
+  margin: 12px 0;
+  background: #ffffffb5;
+  border-left: 3px solid #df91ae;
+  border-radius: 5px;
+}
+
+footer {
+  padding: 25px;
+  text-align: center;
+  background: #f8d6e3;
+  font-size: 12px;
+}
+
+.hidden {
+  display: none;
+}
+
+</style>
+</head>
+
+<body>
+
+<section class="intro">
+  <p class="small">A LITTLE SOMETHING FOR YOU ♡</p>
+  <h1>Our Little Story</h1>
+  <p>One year of memories, and a lifetime of stories to come.</p>
+
+  <div class="envelope" id="envelope">
+    <div class="heart">♡</div>
+  </div>
+
+  <p>To my favorite person, my baby.</p>
+  <button onclick="openLetter()">Open your letter ♡</button>
+</section>
+
+<section id="letterSection" class="hidden">
+  <p class="small">A LETTER FROM ME TO YOU</p>
+  <div class="letter" id="letter">
+    <h2>To my love,</h2>
+
+    <p>
+      Hiiii my babyyy. Before this year ends, I just
+      wanna take a moment to tell you how much you
+      mean to me and how grateful I am that I got
+      to meet someone like you.
+    </p>
+
+    <p>
+      It's crazy how everything started back in May.
+      We met, talked and played games together in
+      our little Discord server. Then I started
+      talking to you on TikTok and called you mommy
+      HAHAHA. Who would've thought that a random
+      little interaction would turn into something
+      this special?
+    </p>
+
+    <p>
+      Then came the app, where we started teaching
+      each other Tagalog and Vietnamese. I still
+      remember us learning how to say I like you,
+      and when you said you liked me too ("Anh đã yêu em, và anh sẽ mãi yêu em."). Such a
+      simple sweet little moment, but it became one of
+      my favorite memories.
+    </p>
+
+    <p>
+      And then June 13. The day we finally got
+      together. Knowing that you had already
+      started liking me around that time makes
+      that day even more special to me.
+    </p>
+
+    <p>
+      My love, I really want you to know that I'm
+      so happy I got to spend this year with you.
+      You became such an important part of my life,
+      and I'm thankful for every call, every game,
+      every laugh, every random conversation and
+      every little moment we shared.
+    </p>
+
+    <p>
+      I know we're still far from each other right
+      now, and sometimes I wish I could just be
+      beside you instead of having a screen between
+      us. But even with all this distance, you
+      still make my days so much more special day by day.
+    </p>
+
+    <p>
+      I hope this isn't the only New Year we'll
+      celebrate together. I want more birthdays,
+      more Christmases, more New Years, more
+      anniversaries and countless ordinary days
+      with you.
+    </p>
+
+    <p>
+      And most importantly, I can't wait for the
+      day we finally get to meet in real life.
+      No more just seeing each other through a
+      screen. I wanna make those memories with
+      you for real.
+    </p>
+
+    <p>
+      Thank you for coming into my life, for
+      choosing me and for letting me be part
+      of yours. I love you so so much, baby.
+      I'm really happy I get to end this year
+      with you.
+    </p>
+
+    <p>
+      Here's to us, to everything we've been
+      through and to everything that's still
+      waiting for us.
+    </p>
+
+    <p>
+      Happy New Year, my love. I love you
+      always and I'll keep choosing you.
+    </p>
+
+    <h2 style="text-align:right; margin-top:25px;">
+      Yours, always hihi ♡
+    </h2>
+  </div>
+
+  <button onclick="document.getElementById('memories').scrollIntoView({behavior:'smooth'})">
+    Our memories ↓
+  </button>
+</section>
+
+<section class="memories" id="memories">
+  <p class="small">LITTLE MOMENTS, BIG MEMORIES</p>
+  <h2>Our Memories ♡</h2>
+  <p>Some of my favorite moments with you.</p>
+
+  <div class="gallery">
+
+    <div class="photo">
+       <p>Our first memory.</p> 
+      <img src="1st.jpg" alt="Our first memory" width="100" height="210">
+      <p>Our little beginning ♡</p>
+    </div>
+
+    <div class="photo">
+        <p>A favorite picture.</p>
+      <img src="fav.jpg" alt="A favorite picture" width="50" height="450">
+      <p>My favorite person.</p>
+    </div>
+
+    <div class="photo">
+        <p>A special memory ♡.</p>
+      <img src="special.jpg" alt="A special memory" width="50" height="250">
+      <p>Another day with you.</p>
+    </div>
+
+    <div class="photo">
+        <p>A happy moment with you ♡.</p>
+      <img src="Happy moment.jpg" alt="A happy moment" width="50" height="350">
+      <p>Always worth remembering.</p>
+    </div>
+
+    <div class="photo">
+        <p>Another day with you.</p>
+      <img src="Heart.jpg" alt="Our memories" width="65" height="450">
+      <p>More moments to keep.</p>
+    </div>
+
+    <div class="photo">
+        <p>My Fav Picture of us ♡..</p>
+      <img src="cute.jpg" alt="Our favorite memory" width="65" height="430">
+      <p>And many more to come.</p>
+    </div>
+
+  </div>
+</section>
+
+<section class="future">
+  <p class="small">A LITTLE PROMISE FOR OUR FUTURE</p>
+  <h2>To many more with you.</h2>
+
+  <div class="timeline">
+    <p>♡ More birthdays to celebrate together.</p>
+    <p>♡ More Christmases and New Years.</p>
+    <p>♡ More anniversaries and little dates.</p>
+    <p>♡ More games, calls and random conversations.</p>
+    <p>♡ And finally, our very first IRL meeting.</p>
+  </div>
+
+  <p style="margin-top:35px; max-width:450px;">
+    Whatever the next year brings, I hope we get
+    to experience more of it together.
+    You're one of my favorite parts of this year,
+    and I hope I get to make you happy in all
+    the years that follow.
+  </p>
+
+  <h1 style="margin-top:35px;">I love you, baby. ♡</h1>
+  <p>December 31, 2026</p>
+</section>
+
+<footer>
+  Made with love, just for my one and only beloved girl ♡
+  <br><br>
+  Our story doesn't end here.
+</footer>
+
+<script>
+function openLetter() {
+  const letter = document.getElementById("letter");
+  const section = document.getElementById("letterSection");
+  const envelope = document.getElementById("envelope");
+
+  envelope.classList.add("open");
+  section.classList.remove("hidden");
+  letter.classList.add("show");
+
+  setTimeout(() => {
+    section.scrollIntoView({behavior:"smooth"});
+  }, 150);
+}
+</script>
+
+</body>
+</html>
+
